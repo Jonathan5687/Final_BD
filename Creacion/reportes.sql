@@ -32,30 +32,30 @@ CREATE SCHEMA IF NOT EXISTS ext_identidad;
 --    use_remote_estimate mejora los planes de consulta entre servidores.
 -- ---------------------------------------------------------------------
 CREATE SERVER srv_catalogo    FOREIGN DATA WRAPPER postgres_fdw
-    OPTIONS (host 'HOST_CATALOGO',    port '5432', dbname 'NOMBRE_BD', sslmode 'require', use_remote_estimate 'true');
+    OPTIONS (host 'ep-bitter-tooth-be0fr1wv.c-9.us-east-2.aws.neon.tech',    port '5432', dbname 'neondb', sslmode 'require', use_remote_estimate 'true');
 CREATE SERVER srv_compras     FOREIGN DATA WRAPPER postgres_fdw
-    OPTIONS (host 'HOST_COMPRAS',     port '5432', dbname 'NOMBRE_BD', sslmode 'require', use_remote_estimate 'true');
+    OPTIONS (host 'ep-misty-field-bdw9u24h.c-8.us-east-2.aws.neon.tech',     port '5432', dbname 'neondb', sslmode 'require', use_remote_estimate 'true');
 CREATE SERVER srv_inventarios FOREIGN DATA WRAPPER postgres_fdw
-    OPTIONS (host 'HOST_INVENTARIOS', port '5432', dbname 'NOMBRE_BD', sslmode 'require', use_remote_estimate 'true');
+    OPTIONS (host 'ep-hidden-poetry-bet61m9d.c-9.us-east-2.aws.neon.tech', port '5432', dbname 'neondb', sslmode 'require', use_remote_estimate 'true');
 CREATE SERVER srv_ventas      FOREIGN DATA WRAPPER postgres_fdw
-    OPTIONS (host 'HOST_VENTAS',      port '5432', dbname 'NOMBRE_BD', sslmode 'require', use_remote_estimate 'true');
+    OPTIONS (host 'ep-wandering-fire-bdztw9m0.c-8.us-east-2.aws.neon.tech',      port '5432', dbname 'neondb', sslmode 'require', use_remote_estimate 'true');
 CREATE SERVER srv_identidad   FOREIGN DATA WRAPPER postgres_fdw
-    OPTIONS (host 'HOST_IDENTIDAD',   port '5432', dbname 'NOMBRE_BD', sslmode 'require', use_remote_estimate 'true');
+    OPTIONS (host 'ep-misty-haze-bew8ujvc.c-9.us-east-2.aws.neon.tech',   port '5432', dbname 'neondb', sslmode 'require', use_remote_estimate 'true');
 
 -- ---------------------------------------------------------------------
 -- 2. Mapeo de usuario: siempre el rol de solo lectura reportes_ro
 --    (nunca el dueño de la base). Las vistas usan el mapeo de su dueño.
 -- ---------------------------------------------------------------------
-CREATE USER MAPPING FOR CURRENT_USER SERVER srv_catalogo
-    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR CURRENT_USER SERVER srv_compras
-    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR CURRENT_USER SERVER srv_inventarios
-    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR CURRENT_USER SERVER srv_ventas
-    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR CURRENT_USER SERVER srv_identidad
-    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
+    CREATE USER MAPPING FOR CURRENT_USER SERVER srv_catalogo
+        OPTIONS (user 'reportes_ro', password 'clave_reportes');
+    CREATE USER MAPPING FOR CURRENT_USER SERVER srv_compras
+        OPTIONS (user 'reportes_ro', password 'clave_reportes');
+    CREATE USER MAPPING FOR CURRENT_USER SERVER srv_inventarios
+        OPTIONS (user 'reportes_ro', password 'clave_reportes');
+    CREATE USER MAPPING FOR CURRENT_USER SERVER srv_ventas
+        OPTIONS (user 'reportes_ro', password 'clave_reportes');
+    CREATE USER MAPPING FOR CURRENT_USER SERVER srv_identidad
+        OPTIONS (user 'reportes_ro', password 'clave_reportes');
 
 -- ---------------------------------------------------------------------
 -- 3. Importación de las tablas/vistas remotas

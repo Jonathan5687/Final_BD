@@ -90,7 +90,7 @@ COMMENT ON COLUMN identidad.usuarios.password_hash IS 'Hash de la contraseña; n
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'reportes_ro') THEN
-        CREATE ROLE reportes_ro LOGIN PASSWORD 'CAMBIAR_CLAVE_REPORTES';
+        CREATE ROLE reportes_ro LOGIN PASSWORD 'clave_reportes';
     END IF;
 END
 $$;

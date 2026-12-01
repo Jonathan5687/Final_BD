@@ -58,7 +58,7 @@ IMPORT FOREIGN SCHEMA compras
 --    fecha_corte: "hoy" para medir antigüedad y días en tránsito. 
 -- ---------------------------------------------------------------------
 CREATE VIEW reportes.parametros_reporte AS
-SELECT DATE CURRENT_DATE AS fecha_corte,
+SELECT CURRENT_DATE AS fecha_corte,
        30                AS umbral_pedido_antiguo_dias;
 
 -- =====================================================================
