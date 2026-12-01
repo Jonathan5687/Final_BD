@@ -11,7 +11,7 @@
 --
 -- ANTES DE EJECUTAR reemplace (igual que en 06_reportes.sql):
 --   HOST_CATALOGO, HOST_COMPRAS, HOST_INVENTARIOS, HOST_VENTAS, HOST_IDENTIDAD
---       -> host SIN POOLING de cada proyecto Neon (sin "-pooler")
+--       -> host SIN POOLING de cada proyecto Neon (sin "-pooler")  
 --   NOMBRE_BD               -> nombre de la base en cada proyecto (por defecto: neondb)
 --   CAMBIAR_CLAVE_REPORTES  -> la clave del rol reportes_ro
 --
@@ -30,17 +30,17 @@ COMMENT ON SCHEMA dbl IS 'Vistas sobre dblink: una por tabla/vista remota de cad
 -- ---------------------------------------------------------------------
 -- 1. Servidores remotos (dblink_fdw) y mapeo de usuario
 -- ---------------------------------------------------------------------
-CREATE SERVER dbl_catalogo    FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'HOST_CATALOGO',    port '5432', dbname 'NOMBRE_BD', sslmode 'require');
-CREATE SERVER dbl_compras     FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'HOST_COMPRAS',     port '5432', dbname 'NOMBRE_BD', sslmode 'require');
-CREATE SERVER dbl_inventarios FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'HOST_INVENTARIOS', port '5432', dbname 'NOMBRE_BD', sslmode 'require');
-CREATE SERVER dbl_ventas      FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'HOST_VENTAS',      port '5432', dbname 'NOMBRE_BD', sslmode 'require');
-CREATE SERVER dbl_identidad   FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'HOST_IDENTIDAD',   port '5432', dbname 'NOMBRE_BD', sslmode 'require');
+CREATE SERVER dbl_catalogo    FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'ep-bitter-tooth-be0fr1wv.c-9.us-east-2.aws.neon.tech',    port '5432', dbname 'neondb', sslmode 'require');
+CREATE SERVER dbl_compras     FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'ep-misty-field-bdw9u24h.c-8.us-east-2.aws.neon.tech',     port '5432', dbname 'neondb', sslmode 'require');
+CREATE SERVER dbl_inventarios FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'ep-hidden-poetry-bet61m9d.c-9.us-east-2.aws.neon.tech', port '5432', dbname 'neondb', sslmode 'require');
+CREATE SERVER dbl_ventas      FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'ep-wandering-fire-bdztw9m0.c-8.us-east-2.aws.neon.tech',      port '5432', dbname 'neondb', sslmode 'require');
+CREATE SERVER dbl_identidad   FOREIGN DATA WRAPPER dblink_fdw OPTIONS (host 'ep-misty-haze-bew8ujvc.c-9.us-east-2.aws.neon.tech',   port '5432', dbname 'neondb', sslmode 'require');
 
-CREATE USER MAPPING FOR PUBLIC SERVER dbl_catalogo    OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR PUBLIC SERVER dbl_compras     OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR PUBLIC SERVER dbl_inventarios OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR PUBLIC SERVER dbl_ventas      OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
-CREATE USER MAPPING FOR PUBLIC SERVER dbl_identidad   OPTIONS (user 'reportes_ro', password 'CAMBIAR_CLAVE_REPORTES');
+CREATE USER MAPPING FOR PUBLIC SERVER dbl_catalogo    OPTIONS (user 'reportes_ro', password 'clave_reportes');
+CREATE USER MAPPING FOR PUBLIC SERVER dbl_compras     OPTIONS (user 'reportes_ro', password 'clave_reportes');
+CREATE USER MAPPING FOR PUBLIC SERVER dbl_inventarios OPTIONS (user 'reportes_ro', password 'clave_reportes');
+CREATE USER MAPPING FOR PUBLIC SERVER dbl_ventas      OPTIONS (user 'reportes_ro', password 'clave_reportes');
+CREATE USER MAPPING FOR PUBLIC SERVER dbl_identidad   OPTIONS (user 'reportes_ro', password 'clave_reportes');
 
 -- ---------------------------------------------------------------------
 -- 2. CATÁLOGO Y TERCEROS

@@ -216,15 +216,3 @@ GRANT USAGE ON FOREIGN SERVER dbl_catalogo, dbl_compras, dbl_inventarios, dbl_ve
       TO rol_administrador, rol_gerencia, rol_auditor;
 GRANT ALL ON SCHEMA reportes, dbl TO rol_administrador WITH GRANT OPTION;
 
-
--- =====================================================================
--- PLANTILLA DE USUARIOS (descomentar, cambiar claves y ejecutar en cada base
--- donde la persona necesite entrar). Solo el administrador debería ejecutarlo.
--- =====================================================================
--- CREATE USER ana_admin    PASSWORD 'CAMBIAR' IN ROLE rol_administrador;
--- CREATE USER gabriel_gcia PASSWORD 'CAMBIAR' IN ROLE rol_gerencia;
--- CREATE USER laura_inv    PASSWORD 'CAMBIAR' IN ROLE rol_responsable_inventario, aut_inv_norte, aut_inv_sur;
--- CREATE USER pedro_compra PASSWORD 'CAMBIAR' IN ROLE rol_responsable_compras;
--- CREATE USER sofia_vta    PASSWORD 'CAMBIAR' IN ROLE rol_vendedor, aut_ventas_norte;
--- CREATE USER aldo_audit   PASSWORD 'CAMBIAR' IN ROLE rol_auditor;
--- Retirar el acceso a una sede:  REVOKE aut_ventas_norte FROM sofia_vta;
