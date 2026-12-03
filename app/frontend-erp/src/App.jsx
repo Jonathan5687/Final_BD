@@ -317,7 +317,7 @@ export default function App() {
               <>
                 <div style={{ marginBottom: "0.75rem", color: "#94a3b8", fontSize: "0.9rem" }}>
                   Mostrando <strong>{reporteActual.total_filas}</strong> registros desde{" "}
-                  <code>ms-reportes (esquema dbl)</code>
+                  <code>ms-reportes</code>
                 </div>
                 <DynamicTable rows={reporteActual.datos} />
               </>

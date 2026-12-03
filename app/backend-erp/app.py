@@ -33,13 +33,14 @@ PERMISOS_POR_ROL = {
         "modulos": ["reportes", "catalogo", "compras", "inventarios", "ventas", "identidad"],
         "puede_crear_producto": True,
         "acceso_todas_sedes": True,
-        "reportes": list(range(1, 21)),
+
+        "reportes": list(range(1, 31)),
     },
     "AUDITOR": {
         "modulos": ["reportes", "catalogo", "compras", "inventarios", "ventas", "identidad"],
         "puede_crear_producto": False,
         "acceso_todas_sedes": True,
-        "reportes": list(range(1, 21)),
+        "reportes": list(range(1, 31)),
     },
     "VENDEDOR": {
         "modulos": ["ventas", "catalogo", "inventarios"],
@@ -51,13 +52,13 @@ PERMISOS_POR_ROL = {
         "modulos": ["compras", "catalogo", "inventarios", "reportes"],
         "puede_crear_producto": True,
         "acceso_todas_sedes": True,
-        "reportes": [1, 2, 11, 12, 16],
+        "reportes": [1, 2, 11, 12, 16, 21, 22, 28],
     },
     "BODEGUERO": {
         "modulos": ["inventarios", "catalogo", "compras", "reportes"],
         "puede_crear_producto": False,
         "acceso_todas_sedes": False,
-        "reportes": [1, 2, 3, 13, 14, 15, 16, 18],
+        "reportes": [1, 2, 3, 13, 14, 15, 16, 18, 21, 22, 23, 29],
     },
 }
 
@@ -299,7 +300,7 @@ def run_reporte(reporte_id: int):
 
     rep = REPORTES_SQL.get(reporte_id)
     if not rep:
-        return jsonify({"error": "Reporte no encontrado (use 1 a 20)"}), 404
+        return jsonify({"error": "Reporte no encontrado (use 1 a 30)"}), 404
     try:
         rows = query_db("reportes", rep["sql"])
         return jsonify({

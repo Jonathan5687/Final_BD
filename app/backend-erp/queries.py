@@ -447,5 +447,55 @@ REPORTES_SQL = {
             LEFT JOIN transf t ON t.id_sede = s.id_sede
             ORDER BY s.id_sede;
         """
-    }
+    },
+    21: {
+        "titulo": "V1. Inventario consolidado por sede (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_inventario_por_sede;"
+    },
+    22: {
+        "titulo": "V2. Alertas de reabastecimiento (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_alertas_reabastecimiento;"
+    },
+    23: {
+        "titulo": "V3. Productos sin inventario (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_productos_sin_inventario;"
+    },
+    24: {
+        "titulo": "V4. Ventas mensuales por sede (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_ventas_mensuales_por_sede;"
+    },
+    25: {
+        "titulo": "V5. Pedidos pendientes (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_pedidos_pendientes;"
+    },
+    26: {
+        "titulo": "V6. Saldos pendientes de pago (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_saldos_pendientes;"
+    },
+    27: {
+        "titulo": "V7. Devoluciones por producto (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_devoluciones_por_producto;"
+    },
+    28: {
+        "titulo": "V8. Compras pendientes de recibir (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_compras_pendientes;"
+    },
+    29: {
+        "titulo": "V9. Transferencias en tránsito (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_transferencias_en_transito;"
+    },
+    30: {
+        "titulo": "V10. Consolidado reporte corporativo (Vista)",
+        "categoria": "Vistas",
+        "sql": "SELECT * FROM reportes.vista_reporte_corporativo;"
+    },
 }
